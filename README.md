@@ -1,6 +1,8 @@
 # 🗂️ Agent Memory Starter
 
-![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/CI%20Python-3.11-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/CI%20Python-3.10%20%7C%203.11%20%7C%203.12-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square) [![Release](https://img.shields.io/github/v/release/BrinShadewater/Agent-Memory-Starter?style=flat-square)](https://github.com/BrinShadewater/Agent-Memory-Starter/releases/latest)
+
+[Release notes](RELEASE.md) · [Changelog](CHANGELOG.md)
 
 A markdown memory vault, four hooks, three skills, and the operating discipline that
 makes them work. For Claude Code, though most of it is portable to any agent that reads files.
@@ -56,16 +58,18 @@ distinction is the difference between the hook working and the hook being decora
 
 ## ⚙️ Install
 
-See [`INSTALL.md`](INSTALL.md). Short version:
+Download the ZIP from the [latest release](https://github.com/BrinShadewater/Agent-Memory-Starter/releases/latest)
+and extract it into a fresh folder. Open a terminal there and try the empty vault offline.
+Both commands leave your settings alone.
 
 ```bash
-python hooks/install-hooks.py          # dry run, shows exactly what it would do
-python hooks/install-hooks.py --apply  # backs up settings.json first, merges additively
+python -X utf8 skills/project-memory/scripts/lint_frontmatter.py vault
+python -X utf8 hooks/install-hooks.py
 ```
 
-Set `AGENT_VAULT` and `AGENT_PROJECTS`, copy `vault/` where you want it, and **start a
-fresh session**. For the Windows task-health hook, also configure `AGENT_TASK_FILTER`
-as described in the install guide. A running session's hooks and skills are fixed at start.
+Look for `0 failed` and `Dry run only`. Then follow [`INSTALL.md`](INSTALL.md) to copy the
+vault outside the kit, set `AGENT_VAULT` and `AGENT_PROJECTS`, and apply the hooks you
+previewed. **Start a fresh session** so the hooks and skill load.
 
 ## ⏱️ The 10-minute version
 
@@ -103,7 +107,9 @@ context brief, push detail into on-demand skills.
 
 Read the [changelog](CHANGELOG.md) before upgrading. It records the reason for each change and whether your vault needs to change with it.
 
-If you customise the kit, record the commit you installed with `git rev-parse HEAD`. Compare that commit with the revision you want before bringing changes across. The version headings in the changelog are useful even when there is no matching Git tag.
+If you customise the kit, record the release tag from your ZIP or the commit from
+`git rev-parse HEAD` in a checkout. Compare that version with the release you want
+before bringing changes into your own vault.
 
 ## 📋 Requirements
 

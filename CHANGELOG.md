@@ -13,9 +13,11 @@ Versions are `MAJOR.MINOR.PATCH`:
 - **MINOR** — new capability or new guidance; existing vaults keep working untouched.
 - **PATCH** — corrections and clarifications, no new behaviour.
 
-## [Unreleased]
+## [0.5.1] — 2026-12-12
 
 ### Fixed
+
+- Give each hook installation a unique backup path. Two runs within the same second used to overwrite the original settings backup.
 
 - Document configuration, pause and uninstall for all four installed hooks, including
   task-health. The old instructions left that hook behind during uninstall.

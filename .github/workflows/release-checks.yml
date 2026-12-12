@@ -1,0 +1,33 @@
+name: Release checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and extract the tracked files
+        run: |
+          git -c core.autocrlf=false archive --format=zip --prefix=Agent-Memory-Starter/ --output=package.zip HEAD
+          python -m zipfile -e package.zip unpacked
+      - name: Check the extracted ZIP
+        run: python unpacked/Agent-Memory-Starter/.github/check_package.py
