@@ -13,8 +13,12 @@ No bash. No git-bash on Windows. Every script here is Python on purpose.
 
 ## 1. Put the vault somewhere
 
+Run the copy commands from the extracted kit. They work in PowerShell and Unix shells
+and stop if the destination already exists. Keep your working vault outside the kit
+so a future upgrade leaves your notes alone.
+
 ```bash
-cp -r vault ~/memory-vault          # or anywhere you like
+python -c "import shutil; from pathlib import Path; shutil.copytree('vault', Path.home() / 'memory-vault')"
 ```
 
 Then set the environment variable so the scripts can find it:
@@ -55,8 +59,8 @@ python hooks/install-hooks.py --apply
 
 What it does, and what it refuses to do:
 
-- **Backs up `~/.claude/settings.json` first**, to `settings.json.pre-kit-<timestamp>`.
-  Nothing is touched before the copy exists.
+- **Backs up an existing `~/.claude/settings.json` first**. Each run prints a unique
+  `settings.json.pre-kit-<timestamp>-<suffix>` path so a quick retry keeps the original.
 - **Merges additively.** It will not replace a hooks block you did not author.
 - **Dedupes by script basename**, so re-running is safe and does not stack duplicates.
 - **Refuses to wire a script that is not on disk.** A registered path that does not exist
@@ -67,7 +71,7 @@ What it does, and what it refuses to do:
 ## 3. Install the skill
 
 ```bash
-cp -r skills/project-memory ~/.claude/skills/
+python -c "import shutil; from pathlib import Path; shutil.copytree('skills/project-memory', Path.home() / '.claude' / 'skills' / 'project-memory')"
 ```
 
 Edit its `description:` frontmatter — the `TRIGGER` clause should name **your** projects
@@ -121,11 +125,11 @@ Review the saved settings before restoring them. If you have changed Claude sett
 since installation, remove only this kit's four hook registrations from the current
 settings instead of replacing the whole file with an older backup.
 
-```bash
-cp ~/.claude/settings.json.pre-kit-<timestamp> ~/.claude/settings.json
-rm ~/.claude/hooks/{git-sweep,post-compact-reorient,task-health,log-skill-usage}.py
-rm -rf ~/.claude/skills/project-memory
-```
+If the settings are otherwise unchanged, copy the backup printed by the **first**
+install over `~/.claude/settings.json`. If there was no settings file, remove just
+the four registrations. Then remove the copies of `git-sweep.py`,
+`post-compact-reorient.py`, `task-health.py` and `log-skill-usage.py` from
+`~/.claude/hooks/`, along with the installed `~/.claude/skills/project-memory/` folder.
 
 The vault is just markdown files. Keep or delete them; nothing else depends on them.
 

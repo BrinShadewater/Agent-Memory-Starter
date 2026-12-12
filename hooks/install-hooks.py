@@ -20,6 +20,7 @@ in vault/40_Knowledge/policies/automation-safety.md.
 import json
 import shutil
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -119,10 +120,13 @@ def main():
     # Guard 1: backup before touching anything.
     if SETTINGS.exists():
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        backup = SETTINGS.with_name(f"settings.json.pre-kit-{stamp}")
-        shutil.copy2(SETTINGS, backup)
+        # Repeated installs in the same second must preserve the first backup.
+        with tempfile.NamedTemporaryFile(
+            dir=SETTINGS.parent, prefix=f"settings.json.pre-kit-{stamp}-", delete=False
+        ) as backup:
+            backup.write(SETTINGS.read_bytes())
         print("")
-        print(f"Backup written: {backup}")
+        print(f"Backup written: {backup.name}")
 
     HOOKS_DIR.mkdir(parents=True, exist_ok=True)
     for src, dst in planned_copies:
