@@ -10,6 +10,74 @@ makes them work. For Claude Code, though most of it is portable to any agent tha
 **It ships empty.** No memories, no personal data, no project names. The structure and
 the rules are the product; the contents become yours as you use it.
 
+## 🧪 A perfectly valid note can be wrong
+
+Yesterday's note says “Use port 8000.” The [linter](skills/project-memory/scripts/lint_frontmatter.py)
+says `OK`. Today's `port.txt` says `8123`. The linter checked the frontmatter.
+It never looked at the port.
+
+Writing down `8123` buys you until the next restart. Keep the instruction instead.
+**Before connecting, read `port.txt`.**
+
+<details>
+<summary>Try the stale note, preview the hooks and restore a settings backup</summary>
+
+Extract the [release ZIP](https://github.com/BrinShadewater/Agent-Memory-Starter/releases/latest).
+Save this as `try_kit.py` beside `INSTALL.md` and run `python -X utf8 try_kit.py` from
+that folder. The example gives the installer a temporary home with made-up settings.
+Leave the `--apply` line inside the example.
+
+```python
+import os, subprocess, sys, tempfile
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as tmp:
+    home = Path(tmp).resolve()
+    env = dict(os.environ, HOME=str(home), USERPROFILE=str(home))
+
+    def run(*args):
+        subprocess.run([sys.executable, "-X", "utf8", *args], env=env, check=True)
+
+    note, port = home / "note.md", home / "port.txt"
+    port.write_text("8123")
+    header = """---
+title: Local server
+created: 2024-01-01
+updated: 2024-01-01
+privacy: private
+applies_when: Before connecting
+verify: Read port.txt
+---
+"""
+    lint = "skills/project-memory/scripts/lint_frontmatter.py"
+    note.write_text(header + "Use port 8000.")
+    run(lint, note)
+    print(note.read_text().splitlines()[-1], "Current port:", port.read_text())
+    revised = header.replace("updated: 2024-01-01", "updated: 2024-01-02")
+    note.write_text(revised + "Read port.txt before connecting.")
+    run(lint, note)
+
+    settings = home / ".claude" / "settings.json"
+    settings.parent.mkdir()
+    original = b'{"demo": true}'
+    settings.write_bytes(original)
+    installer = "hooks/install-hooks.py"
+    run(installer)
+    assert settings.read_bytes() == original and not (settings.parent / "hooks").exists()
+    run(installer, "--apply")
+    assert settings.read_bytes() != original
+    backup, = settings.parent.glob("settings.json.pre-kit-*")
+    settings.write_bytes(backup.read_bytes())
+    assert settings.read_bytes() == original
+    print("Original settings restored.")
+```
+
+Look for two `OK` lines, `Dry run only`, then `Original settings restored.`
+Restoring settings undoes registration. The copied scripts disappear when Python
+cleans up the temporary home. No note goes in the shipped vault.
+
+</details>
+
 ## 🎯 What problem this solves
 
 Agents forget between sessions. The usual fix is a memory store, and the usual outcome is
