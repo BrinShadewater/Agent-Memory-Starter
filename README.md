@@ -1,6 +1,6 @@
 # 🗂️ Agent Memory Starter
 
-![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/CI%20Python-3.11-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
 
 A markdown memory vault, four hooks, three skills, and the operating discipline that
 makes them work. For Claude Code, though most of it is portable to any agent that reads files.
@@ -74,7 +74,7 @@ If you adopt nothing else:
 1. Copy `vault/` somewhere and set `AGENT_VAULT`.
 2. Install `git-sweep.py` and set `AGENT_PROJECTS`.
 3. Read [`vault/10_Rules/verification-discipline.md`](vault/10_Rules/verification-discipline.md).
-   It is 80 lines and it is the highest-value file here.
+   It is the highest-value file here.
 4. Add `applies_when:` to notes you already have.
 
 ## 🔁 Why the rules appear twice
@@ -101,13 +101,9 @@ context brief, push detail into on-demand skills.
 
 ## 🏷️ Releases and versioning
 
-Tagged releases with a [`CHANGELOG`](CHANGELOG.md), so you can diff between versions rather
-than against a moving `main`. Versions are `MAJOR.MINOR.PATCH` — MAJOR means your vault needs
-a change to stay compatible; MINOR and PATCH are safe to take.
+Read the [changelog](CHANGELOG.md) before upgrading. It records the reason for each change and whether your vault needs to change with it.
 
-Pin to a tag if you have customised heavily. Track `main` if you want fixes as they land —
-and read the CHANGELOG's *reasoning*, not just its entries: most changes here come from a
-trap that cost someone real time, and whether it applies to you depends on your setup.
+If you customise the kit, record the commit you installed with `git rev-parse HEAD`. Compare that commit with the revision you want before bringing changes across. The version headings in the changelog are useful even when there is no matching Git tag.
 
 ## 📋 Requirements
 
