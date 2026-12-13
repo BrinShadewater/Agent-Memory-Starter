@@ -21,6 +21,7 @@ hooks/task-health.py
 hooks/post-compact-reorient.py
 vault/schema.md
 scripts/check_export_safe.py
+skills/project-memory/scripts/lint_frontmatter.py
 """.split()
 SKILLS = {
     "project-memory": "skills/project-memory/SKILL.md",
