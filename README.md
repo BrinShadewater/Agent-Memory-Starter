@@ -19,6 +19,8 @@ It never looked at the port.
 Writing down `8123` buys you until the next restart. Keep the instruction instead.
 **Before connecting, read `port.txt`.**
 
+> The [v0.5.1](https://github.com/BrinShadewater/Agent-Memory-Starter/releases/tag/v0.5.1) ZIP includes the linter and hooks. Copy `try_kit.py` from the walkthrough below. You won’t find that example script in the ZIP.
+
 <details>
 <summary>Try the stale note, preview the hooks and restore a settings backup</summary>
 
